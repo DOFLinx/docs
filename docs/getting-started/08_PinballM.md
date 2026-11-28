@@ -1,4 +1,4 @@
-# Enabling Pinball M
+# Enabling Pinball Midnight
 
 
 1.       Copy DOFLinxTrigger.dll from where you unzipped the DOFLinx download to the same folder as PinBallM-Win64-Shipping.exe
@@ -9,7 +9,7 @@
 
 3.       Edit your DOFLinx.INI to (or just use the "Configure" button in DOFLinxConfig to select Pinball M and add the two LINX paths)
 
-a.       Make Pinball M activate DOFLinx by adding in the PROCESSES_LINX= line PinballM-Win64-Shipping . Take note that the PROCESSES_LINX= lines MUST appear later in DOFLinx.INI than the PROCESSES= line  
+a.       Make Pinball Midnight activate DOFLinx by adding in the PROCESSES_LINX= line PinballM-Win64-Shipping . Take note that the PROCESSES_LINX= lines MUST appear later in DOFLinx.INI than the PROCESSES= line  
 Note; PinballM-Win64-Shipping is the process to monitor for, but you still run PinballM.exe to start PinballM.
  
 b.       have the PATH\_LINX= parameter point to the place you put the LINX files in step #2 above
@@ -24,7 +24,7 @@ c.       have the PATH\_LINX\_B2S= parameter point to the place you have /
 ![](../img/media/PinballFX_03.png)
   
 
-5.       Start Pinball M
+5.       Start Pinball Midnight
 
 6.       Go to Settings | Cabinet
 
