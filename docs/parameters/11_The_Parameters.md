@@ -1140,6 +1140,12 @@ remain on without the flipper key being repressed. This is to provide
 protection for those worried about burning out solenoids / contacts if
 you hold in the flipper key too long.
 
+## `MESSAGE_PORT=PPPP
+
+Default 8068, can be left out of NI file.
+
+This varies the default port number used for JSon based messaging via the TCP socket.
+
 ## `NIGHT_MODE=[1|0]`
 
 Default is 0, can be left out of INI file.
