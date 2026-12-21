@@ -90,7 +90,7 @@ The software required piece by piece is described below.
 
 ## MAME
 
-Using an up to date version of Mame is best.  Downloads are available freely available on the web (look in the downloads section of [https://www.mamedev.org/](https://www.mamedev.org/)).  If at all possible use a Mame version >=0.290.  This allows you to use Mame with the DOFLinx plugin alone and no other link.  I understand this is not always possible if you are using a pre-packaged from end with everything built in, this is particularly true for Linux installations.  Don't worry, DOFLinx will work just fine with its plugin and the output option turned on for anything >0.228.
+Using an up to date version of Mame is best.  Downloads are available freely available on the web (look in the downloads section of [https://www.mamedev.org/](https://www.mamedev.org/)).  If at all possible use a Mame version >=0.290.  This allows you to use Mame with the DOFLinx plugin alone and no other link.  I understand this is not always possible if you are using a pre-packaged from end with everything built in, this is particularly true for Linux installations.  Don't worry, DOFLinx will work just fine with its plugin and the output option turned on for anything >0.228 (Linux) or ) >0.267 (Windows).
 
 With a Linux installation you may also optionally be using FBNeo.  This will work for many games, but does not support all games.
 
