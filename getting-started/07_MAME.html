@@ -2302,16 +2302,22 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/MAME_01.jpg" data-desc-position="bottom"><img alt="" src="../img/media/MAME_01.jpg"></a>&nbsp;&nbsp;</p>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">¶</a></h2>
 <p>To setup an arcade cabinet with force feedback you will need the following;</p>
-<ul>
-<li>Widows 64 bit, preferably Windows 10 or 11</li>
-<li>Direct Output Framework (DOF) if you are going to run addressable LEDs or toys</li>
-<li>MAME</li>
-<li>Probably some sort or front end, ie Pinup Popper</li>
-<li>An output device, ie Pinscape, LEDWiz, PacLED64, UIO, Pincontrol1, PinControl2, SainSmart, PacDrive, PinOne, Dude’s Cab</li>
-<li>Some toys</li>
-<li>Perhaps some addressable LEDs on a Teensy</li>
-</ul>
-<p>In my Arcade Universe cabinet I have:</p>
+<p>Windows ....
+- Widows 64 bit, preferably Windows 10 or 11
+- Direct Output Framework (DOF) if you are going to run addressable LEDs or toys
+- MAME
+- Probably some sort or front end, ie Pinup Popper
+- An output device, ie Pinscape, Pinscape Pico, LEDWiz, PacLED64, UIO, Pincontrol1, PinControl2, SainSmart, PacDrive, PinOne, Dude’s Cab
+- Some toys
+- Perhaps some addressable LEDs on a Teensy
+- Perhaps some Pixelcade devices for your marquee, addressable LEDs, remote screens, score screens, or other options</p>
+<p>Linux ....
+- Linux x64, arm or arm64
+- Mame or FBNeo
+- Your favourite front end
+- An output device, ie Pinscape Pico, Pinscape, LEDWiz, PacLED64, UIO, Dude's Cab
+- Perhaps some Pixelcade devices for your marquee, addressable LEDs, remote screens, score screens, or other options</p>
+<p>In my Windows Arcade Universe cabinet used for the images on this setup guide I have:</p>
 <ul>
 <li>Pinup Popper</li>
 <li>A Pinscape with 50+ outputs</li>
@@ -2330,7 +2336,25 @@
 <li>A small monitor below the main play screen for high scores and live score</li>
 <li>Relays to switch the RGB, MX LEDs and flashers on / off from the DOFLinx Setup menu</li>
 </ul>
-<p>You don’t need all of this, but much more is unlikely to get used productively.&nbsp; Having said that, if you find a way or an idea, do let me know!</p>
+<p>On my other Windows Arcade Dreams cabinet I have:</p>
+<ul>
+<li>Pinup Popper</li>
+<li>A Pinscape Pico with 125 outputs</li>
+<li>RGB lighting</li>
+<li>A knocker</li>
+<li>Twenty RGB buttons, including flipper and magna save buttons on the side so I can play pinball</li>
+<li>A coin door with a couple of LED lit buttons and a coin door switch</li>
+<li>An RGB joystick</li>
+<li>A Pixelcade LCD display, LED display, 7 segment score display, mini OLED display, mini 7 segment display</li>
+</ul>
+<p>On my Linux arcade cabinet I have:
+- 3 x Linux machine that I can switch between, a Viper GRS+, Raspberry Pi 5, x64 Intel mini PC
+- 2 x Pinscape Pico with a total of 150 outputs
+- 10 RGB control buttons, 2 x 8 RGB button and RGB joystick player setups, 1 x RGB trackball
+- Knocker
+- Pixelcade LCD, LED, Pulse (strips and matrix), Mini OLED, 3 x large 7 segment score displays, mini 7 segment display
+- 5 x RGB flashers</p>
+<p>As you can see, the options are many.  You don’t need all of this, but much more is unlikely to get used productively.&nbsp; Having said that, if you find a way or an idea, do let me know!</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/MAME_02.jpg" data-desc-position="bottom"><img alt="" src="../img/media/MAME_02.jpg"></a> <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/MAME_03.jpg" data-desc-position="bottom"><img alt="" src="../img/media/MAME_03.jpg"></a></p>
 <p>Buttons all unlit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Buttons lit for Gyrus</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/MAME_04.jpg" data-desc-position="bottom"><img alt="" src="../img/media/MAME_04.jpg"></a></p>
@@ -2339,22 +2363,22 @@
 <p>Marquee at main menu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Marquee when selecting and playing 1941</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/MAME_07.jpg" data-desc-position="bottom"><img alt="" src="../img/media/MAME_07.jpg"></a>&nbsp; <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/MAME_08.jpg" data-desc-position="bottom"><img alt="" src="../img/media/MAME_08.jpg"></a></p>
 <p>The DOFLinx built in score screen with Popper menu and displaying high scores on the left.&nbsp; On the right is the score screen during game play.&nbsp; To turn on the score screen add SCORE_SCREEN=1 to your DOFLinx.ini.&nbsp; You can drag the score screen around to the desired location during game play, but its easier if you start DOFLinx with DEBUG=1 and then use the right-click menu option to position and setup the screen.</p>
+<p>While the above is easy and cheap, the best score screen options are the Pixelcade range.  The functionality obtained using these and DOFLinx is maximised.</p>
 <h2 id="software-setup">Software Setup<a class="headerlink" href="#software-setup" title="Permanent link">¶</a></h2>
 <p>The software required piece by piece is described below.</p>
 <h2 id="mame">MAME<a class="headerlink" href="#mame" title="Permanent link">¶</a></h2>
-<p>Within the DOFLinx release zip there is a subfolder for MAME_EXE.&nbsp; Within this folder are version(s) of MAME that have been modified to work with DOFLinx.&nbsp; Pick a version of MAME that you wish to use, note the version, then install that version of MAME as freely available on the web (look in the downloads section of <a href="https://www.mamedev.org/">https://www.mamedev.org/</a>).</p>
-<p>Once you have installed the standard release of MAME then replace the MAME.EXE with the MAME_xxx.EXE from the DOFLinx release zip.&nbsp; Just rename MAME_xxx.EXE to MAME.EXE.</p>
-<p>Only the 64 bit version has been compiled and made available.</p>
+<p>Using an up to date version of Mame is best.  Downloads are available freely available on the web (look in the downloads section of <a href="https://www.mamedev.org/">https://www.mamedev.org/</a>).  If at all possible use a Mame version &gt;=0.290.  This allows you to use Mame with the DOFLinx plugin alone and no other link.  I understand this is not always possible if you are using a pre-packaged from end with everything built in, this is particularly true for Linux installations.  Don't worry, DOFLinx will work just fine with its plugin and the output option turned on for anything &gt;0.228.</p>
+<p>With a Linux installation you may also optionally be using FBNeo.  This will work for many games, but does not support all games.</p>
 <p>You will of course need your ROMs loaded in the ROM folder and any other MAME related material that you plan to use, ie cheats, marquees, etc.&nbsp; Everything other than the inter-process communication is standard MAME.</p>
-<p>Now that MAME is installed you need to modify your MAME.INI file to enable the TCP communication with MAME.&nbsp; The section to modify is in the “OSD OUPUT OPTIONS”.&nbsp; Set the “output” to “network”.&nbsp; This is critical, nothing will work without this.</p>
+<p>if you are using a version &lt;0.290 you will need to turn on the "output" option.  To do this you need to modify your MAME.INI file to enable the TCP communication with MAME.&nbsp; The section to modify is in the “OSD OUPUT OPTIONS”.&nbsp; Set the “output” to “network”.&nbsp; This is critical, nothing will work without this.</p>
 <div class="highlight"><pre><span></span><code># OSD OUTPUT OPTIONS  
 #  
 output&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; network
 </code></pre></div>
-<p>Doing this allows DOFLinx and MAME to “chat” over TCP/IP using the default loopback address, so the traffic never leaves your PC, but is still on the standard TCP/IP stack.&nbsp; The TCP/IP communication was introduced into MAME a fair way back, all I’ve done is add more messages.</p>
 <h2 id="dof">DOF<a class="headerlink" href="#dof" title="Permanent link">¶</a></h2>
-<p>If you have a combined pinball / MAME cabinet, or like me, you have addressable LEDs in your arcade cabinet, then you need DOF installed as well.&nbsp; If you just have an output device like a Dude’s Cab, LEDWiz, PinControl, etc then you do not need to install DOF.</p>
-<p>I am assuming the DOF installation is in the C:\DirectOutput\ folder with config files in the C:\DirectOutput\Config\ folder.&nbsp; If you are using a Teensy for addressable LEDs you will need a valid GlobalConfig.XML and Cabinet.XML file.</p>
+<p>If you are on Windows and you have a combined pinball / MAME cabinet, or like me, you have addressable LEDs in your arcade cabinet, then you need DOF installed as well.&nbsp; If you just have an output device like a Dude’s Cab, LEDWiz, PinControl, etc then you do not need to install DOF.</p>
+<p>If you are on Linux and have supported output board(s) then DOFLinx will communicate with these directly.</p>
+<p>If you are using a Teensy for addressable LEDs you will need a valid GlobalConfig.XML and Cabinet.XML file.</p>
 <h2 id="hi2txt">Hi2Txt<a class="headerlink" href="#hi2txt" title="Permanent link">¶</a></h2>
 <p>If you want DOFLinx to display high scores on either the built in DOFLinx score screen (as per images above) or a Pixelcade / DMD (via DOF2DMD) device then you will need to install Hi2Txt.&nbsp; Hi2Txt can be found here <a href="https://greatstoneex.github.io/hi2txt-doc/">https://greatstoneex.github.io/hi2txt-doc/</a> .&nbsp; You can place it where ever you like but for this I’ll assume something logical like C:\Hi2Txt\</p>
 <p>You then need to setup the parameter in DOFLinx.ini to point to your installation, so<br>
@@ -2393,8 +2417,8 @@ CLOSE_ROMS=0
 </code></pre></div>
 <p>The activating process name and specifying that this is a MAME process</p>
 <div class="highlight"><pre><span></span><code># When to activate, and more specifically what is the MAME process to kick things off
-PROCESSES=Mame64
-MAME_PROCESS=Mame64
+PROCESSES=Mame
+MAME_PROCESS=Mame
 </code></pre></div>
 <p>Required if you are doing some development of MAME files of generally inquisitive, can be removed</p>
 <div class="highlight"><pre><span></span><code># Because I want the get triggers from each game as I play it, set this path to something
