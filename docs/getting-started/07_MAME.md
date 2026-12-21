@@ -57,6 +57,7 @@ On my other Windows Arcade Dreams cabinet I have:
 - A Pixelcade LCD display, LED display, 7 segment score display, mini OLED display, mini 7 segment display
 
 On my Linux arcade cabinet I have:
+
 - 3 x Linux machine that I can switch between, a Viper GRS+, Raspberry Pi 5, x64 Intel mini PC
 - 2 x Pinscape Pico with a total of 150 outputs
 - 10 RGB control buttons, 2 x 8 RGB button and RGB joystick player setups, 1 x RGB trackball
