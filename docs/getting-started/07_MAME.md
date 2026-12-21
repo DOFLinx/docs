@@ -8,15 +8,25 @@ _This guide will explain how to setup a dedicated arcade cabinet or pinball mach
 
 To setup an arcade cabinet with force feedback you will need the following;
 
+Windows ....
 - Widows 64 bit, preferably Windows 10 or 11
 - Direct Output Framework (DOF) if you are going to run addressable LEDs or toys
 - MAME
 - Probably some sort or front end, ie Pinup Popper
-- An output device, ie Pinscape, LEDWiz, PacLED64, UIO, Pincontrol1, PinControl2, SainSmart, PacDrive, PinOne, Dude’s Cab
+- An output device, ie Pinscape, Pinscape Pico, LEDWiz, PacLED64, UIO, Pincontrol1, PinControl2, SainSmart, PacDrive, PinOne, Dude’s Cab
 - Some toys
 - Perhaps some addressable LEDs on a Teensy
+- Perhaps some Pixelcade devices for your marquee, addressable LEDs, remote screens, score screens, or other options
 
-In my Arcade Universe cabinet I have:
+Linux ....
+- Linux x64, arm or arm64
+- Mame or FBNeo
+- Your favourite front end
+- An output device, ie Pinscape Pico, Pinscape, LEDWiz, PacLED64, UIO, Dude's Cab
+- Perhaps some Pixelcade devices for your marquee, addressable LEDs, remote screens, score screens, or other options
+
+
+In my Windows Arcade Universe cabinet used for the images on this setup guide I have:
 
 - Pinup Popper
 - A Pinscape with 50+ outputs
@@ -35,7 +45,26 @@ In my Arcade Universe cabinet I have:
 - A small monitor below the main play screen for high scores and live score
 - Relays to switch the RGB, MX LEDs and flashers on / off from the DOFLinx Setup menu
 
-You don’t need all of this, but much more is unlikely to get used productively.  Having said that, if you find a way or an idea, do let me know!
+On my other Windows Arcade Dreams cabinet I have:
+
+- Pinup Popper
+- A Pinscape Pico with 125 outputs
+- RGB lighting
+- A knocker
+- Twenty RGB buttons, including flipper and magna save buttons on the side so I can play pinball
+- A coin door with a couple of LED lit buttons and a coin door switch
+- An RGB joystick
+- A Pixelcade LCD display, LED display, 7 segment score display, mini OLED display, mini 7 segment display
+
+On my Linux arcade cabinet I have:
+- 3 x Linux machine that I can switch between, a Viper GRS+, Raspberry Pi 5, x64 Intel mini PC
+- 2 x Pinscape Pico with a total of 150 outputs
+- 10 RGB control buttons, 2 x 8 RGB button and RGB joystick player setups, 1 x RGB trackball
+- Knocker
+- Pixelcade LCD, LED, Pulse (strips and matrix), Mini OLED, 3 x large 7 segment score displays, mini 7 segment display
+- 5 x RGB flashers
+
+As you can see, the options are many.  You don’t need all of this, but much more is unlikely to get used productively.  Having said that, if you find a way or an idea, do let me know!
 
 ![](../img/media/MAME_02.jpg) ![](../img/media/MAME_03.jpg)
 
@@ -53,33 +82,33 @@ Marquee at main menu                              
 
 The DOFLinx built in score screen with Popper menu and displaying high scores on the left.  On the right is the score screen during game play.  To turn on the score screen add SCORE\_SCREEN=1 to your DOFLinx.ini.  You can drag the score screen around to the desired location during game play, but its easier if you start DOFLinx with DEBUG=1 and then use the right-click menu option to position and setup the screen.
 
+While the above is easy and cheap, the best score screen options are the Pixelcade range.  The functionality obtained using these and DOFLinx is maximised.
+
 ## Software Setup
 
 The software required piece by piece is described below.
 
 ## MAME
 
-Within the DOFLinx release zip there is a subfolder for MAME\_EXE.  Within this folder are version(s) of MAME that have been modified to work with DOFLinx.  Pick a version of MAME that you wish to use, note the version, then install that version of MAME as freely available on the web (look in the downloads section of [https://www.mamedev.org/](https://www.mamedev.org/)).
+Using an up to date version of Mame is best.  Downloads are available freely available on the web (look in the downloads section of [https://www.mamedev.org/](https://www.mamedev.org/)).  If at all possible use a Mame version >=0.290.  This allows you to use Mame with the DOFLinx plugin alone and no other link.  I understand this is not always possible if you are using a pre-packaged from end with everything built in, this is particularly true for Linux installations.  Don't worry, DOFLinx will work just fine with its plugin and the output option turned on for anything >0.228.
 
-Once you have installed the standard release of MAME then replace the MAME.EXE with the MAME\_xxx.EXE from the DOFLinx release zip.  Just rename MAME\_xxx.EXE to MAME.EXE.
-
-Only the 64 bit version has been compiled and made available.
+With a Linux installation you may also optionally be using FBNeo.  This will work for many games, but does not support all games.
 
 You will of course need your ROMs loaded in the ROM folder and any other MAME related material that you plan to use, ie cheats, marquees, etc.  Everything other than the inter-process communication is standard MAME.
 
-Now that MAME is installed you need to modify your MAME.INI file to enable the TCP communication with MAME.  The section to modify is in the “OSD OUPUT OPTIONS”.  Set the “output” to “network”.  This is critical, nothing will work without this.
+if you are using a version <0.290 you will need to turn on the "output" option.  To do this you need to modify your MAME.INI file to enable the TCP communication with MAME.  The section to modify is in the “OSD OUPUT OPTIONS”.  Set the “output” to “network”.  This is critical, nothing will work without this.
 
     # OSD OUTPUT OPTIONS  
     #  
     output                    network
 
-Doing this allows DOFLinx and MAME to “chat” over TCP/IP using the default loopback address, so the traffic never leaves your PC, but is still on the standard TCP/IP stack.  The TCP/IP communication was introduced into MAME a fair way back, all I’ve done is add more messages.
-
 ## DOF
 
-If you have a combined pinball / MAME cabinet, or like me, you have addressable LEDs in your arcade cabinet, then you need DOF installed as well.  If you just have an output device like a Dude’s Cab, LEDWiz, PinControl, etc then you do not need to install DOF.
+If you are on Windows and you have a combined pinball / MAME cabinet, or like me, you have addressable LEDs in your arcade cabinet, then you need DOF installed as well.  If you just have an output device like a Dude’s Cab, LEDWiz, PinControl, etc then you do not need to install DOF.
 
-I am assuming the DOF installation is in the C:\\DirectOutput\\ folder with config files in the C:\\DirectOutput\\Config\\ folder.  If you are using a Teensy for addressable LEDs you will need a valid GlobalConfig.XML and Cabinet.XML file.
+If you are on Linux and have supported output board(s) then DOFLinx will communicate with these directly.
+
+If you are using a Teensy for addressable LEDs you will need a valid GlobalConfig.XML and Cabinet.XML file.
 
 ## Hi2Txt
 
@@ -139,8 +168,8 @@ Pointers to DOF files and path to MAME files
 The activating process name and specifying that this is a MAME process
 
     # When to activate, and more specifically what is the MAME process to kick things off
-    PROCESSES=Mame64
-    MAME_PROCESS=Mame64
+    PROCESSES=Mame
+    MAME_PROCESS=Mame
 
 Required if you are doing some development of MAME files of generally inquisitive, can be removed
 
