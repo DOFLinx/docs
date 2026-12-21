@@ -15,3 +15,12 @@ The steps are:
 9. Restart DOFLinx using your shortcut or reboot.
 
 When you post the DOFLinx.LOG file, make sure you describe the actions you undertook while logging.  All details help.
+
+If you are comfortable sending DOFLinx messages via its named pipe or you have the communication socket enabled then the above can be simplified a little.  The details using the included DOFLinxMsg program equivalent to above are:
+
+1. Turn on debugging.  FOr background debugging use "DOFLinxMsg DEBUG=2"
+2. Clear the log file, "DOFLinxMsg CLEAR_LOG"
+3. Perform the activity that you are having an issue with
+4. Turn off debugging, "DOFLinxMsg DEBUG=0"
+5. Wait 5 seconds to ensure the log is flushed to disk, or stop and start DOFLinx.  "DOFLinxMsg QUIT"
+6. Either copy the DOFLinx.LOG file ready for posting or post it direct now.
