@@ -14,6 +14,8 @@ No, nothing should need to run as Administrator.  Having said that, if you want 
 
 Some front end menus have been setup to use multiple Mame.ini files.  Sometimes they are copied into place before certain types of games, ie horizontal or vertical games (ie horizontal.ini copied to mame.ini).  So, if you edit "output network" into your mame.ini it may seem to disappear.  You can solve this by changing your emulator setup in your front end menu and adding "-output network" to the command line arguments.
 
+Nb. If you are using >= Mame 0.290 the "output network" option is no longer required.  You only need the current DOFLinx Mame plugin included in the installation zip file.
+
 ## I Need a 32 bit version of DOFLinx
 
 Err, it is extremely unlikely that you do.  Unless you have a 32 bit version of Windows running on your cabinet then you do not need 32 bit DOFLinx.  Provided that you have 64 bit DOF installed, and you can easily install both 32 bit and 64 it DOF if you need 32 bit DOF for something else, then all will be good.
