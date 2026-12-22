@@ -1,6 +1,6 @@
 # In Game Effects / Retro Game Effects / Arcade Effects
 
-In game effects ( IGFX ),  also known as arcade effects ( AFX ), or Retro Game Effects ( RGFX ) are a key part of what DOFLinx does with both Mame and FBNeo game emulators.  This means it delivers live scores and effects based on game progress for both Windows and Linux platforms.  DOFLinx supports all retro arcade games, but currently has game specific support for nearly 1000 retro arcade games.
+In game effects ( IGFX ),  also known as arcade effects ( AFX ), or Retro Game Effects ( RGFX ) are a key part of what DOFLinx does with both Mame and FBNeo game emulators.  This means it delivers live scores and effects based on game progress for both Windows and Linux platforms.  DOFLinx supports all retro arcade games, but currently has game specific support for nearly 2500 retro arcade games.
 
 DOFLinx “polls” the emulator and gets triggers from the game being played in that emulator.  It then links (hence the play on words, linx) those triggers to actions.  Actions are when an output, sometimes called toys by the pinball cabinet community are run.  DOFLinx runs all of the standard arcade and pinball toys such as RGB buttons, mono buttons, knocker, flashers, solenoids, addressable LEDs, shaker and gear motors, chimes, bell, etc,  plus the full range of Pixelcade devices, and the freeware DOF2DMD tool.  Custom actions can be setup to drive almost anything.
 
