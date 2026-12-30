@@ -2095,97 +2095,103 @@
 <p>You can send to the named DOFLINX pipe via any method that supports it, ie a DOS (Windows) / Linux bash script, VBS script (Windows only), a custom program, or you can use the supplied program DOFLinxMsg.  So to turn on the buttons set to light you simply send DOFLinx the command LIGHT_BUTTONS_NOW.  With DOFLinxMsg you would use "DOFLinxMsg LIGHT_BUTTONS_NOW".  To then turn off all outputs you would "DOFLinxMsg OUTPUTS_OFF".  FOr a changed parameter, perhaps to add the Start button to light when sent the previous LIGHT_BUTTONS_NOW command you would send the parameter BUTTONS_LIT_ADDED=BUT_ST.  Using DOFLinxMsg that would be "DOFLinxMsg BUTTONS_LIT_ADDED=BUT_ST"</p>
 <p>Communicating with DOFLinx via a TCP socket allows both the afore mentioned commands and parameters as with the DOFLINX named pipe, as well as some bi-directional communication, all using JSon formatted messages.</p>
 <p>The JSon message format is based on a header / wrapper and the message itself.</p>
-<p>messageId       - A string based ID assigned by the sender that will be returned in any reply sent</p>
-<p>timestamp       - Date time, now, in local time</p>
-<p>source          - A string containing the source of the message.  Messages from DOFLinx contain "DOFLinx"</p>
-<p>messageType     - A string that is one of the valid message types</p>
-<p>message         - Based on the message type the message itself.</p>
+<p>messageId       - A string based ID assigned by the sender that will be returned in any reply sent<br>
+timestamp       - Date time, now, in local time<br>
+source          - A string containing the source of the message.  Messages from DOFLinx contain "DOFLinx"<br>
+messageType     - A string that is one of the valid message types<br>
+message         - Based on the message type the message itself  </p>
 <p>Valid messageTypes to send to DOFLinx are:
-  - information
-  - command
-  - parameter
-  - gamefileexists</p>
-<p>If an invalid message is sent to DOFLinx the response will be a message of messageType "invalidmessage".</p>
-<p>{
-  "messageId": "001976774997",
-  "timestamp": "21:19:34:996 20-12-2026",
-  "source": "DOFLinx",
-  "messageType": "invalidmessage",
-  "message": {}
-}</p>
-<p>An example of the information message is:</p>
-<p>Sent to DOFLinx ......
+  - information<br>
+  - command<br>
+  - parameter<br>
+  - gamefileexists  </p>
+<p>If an invalid message is sent to DOFLinx the response will be a message of messageType "invalidmessage".
 </p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>{
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  "messageId": "A-9689",
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  "timestamp": "20:38:37:809 20-12-2026",
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  "source": "Test Program",
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  "messageType": "request",
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  "message": {
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    "type": "information"
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    }
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>}
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  "messageId": "001976774997",
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  "timestamp": "21:19:34:996 20-12-2026",
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  "source": "DOFLinx",
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  "messageType": "invalidmessage",
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  "message": {}
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>}
+</code></pre></div>
+An example of the information message is:<p></p>
+<p>Sent to DOFLinx ......
+</p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>{
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  "messageId": "A-9689",
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  "timestamp": "20:38:37:809 20-12-2026",
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  "source": "Test Program",
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  "messageType": "request",
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  "message": {
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    "type": "information"
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    }
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>}
 </code></pre></div><p></p>
 <p>Received from DOFLinx ......
-{
-  "messageId": "001974323374",
-  "timestamp": "20:38:43:374 20-12-2026",
-  "source": "DOFLinx",
-  "messageType": "information",
-  "message": {
-    "replyTo": "A-9689",
-    "version": "10.14",
-    "commonVersion": "5",
-    "keysVersion": "3.1.0.0",
-    "mamePluginVersion": "5",
-    "mameVersion": "0.290"
-    }
-}</p>
-<p>Commands and parameter messages do not receive a reply, they are simply processed.  An example of a command is .....</p>
-<p>{
-  "messageId": "A-9020",
-  "timestamp": "20:39:17:217 20-12-2026",
-  "source": "Test Program",
-  "messageType": "command",
-  "message": {
-    "operator": "SHOW_VARIABLES"
-    }
-}</p>
+</p><div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>{
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  "messageId": "001974323374",
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  "timestamp": "20:38:43:374 20-12-2026",
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  "source": "DOFLinx",
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  "messageType": "information",
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  "message": {
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    "replyTo": "A-9689",
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    "version": "10.14",
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    "commonVersion": "5",
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    "keysVersion": "3.1.0.0",
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    "mamePluginVersion": "5",
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    "mameVersion": "0.290"
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    }
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>}
+</code></pre></div><p></p>
+<p>Commands and parameter messages do not receive a reply, they are simply processed.  An example of a command is .....
+</p><div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>{
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  "messageId": "A-9020",
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  "timestamp": "20:39:17:217 20-12-2026",
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>  "source": "Test Program",
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  "messageType": "command",
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  "message": {
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    "operator": "SHOW_VARIABLES"
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    }
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>}
+</code></pre></div><p></p>
 <p>The equivalent of this using the named pipe and DOFLinxMsg would be "DOFLinxMsg SHOW_VARIABLES"</p>
-<p>A parameter looks like this ......</p>
-<p>{
-  "messageId": "A-3425",
-  "timestamp": "20:39:33:807 20-12-2026",
-  "source": "Test Program",
-  "messageType": "parameter",
-  "message": {
-    "operator": "BUTTON_COLOUR_CHANGE",
-    "data": "BUT_ST,Violet"  <br>
-    }
-}</p>
+<p>A parameter looks like this ......
+</p><div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>{
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  "messageId": "A-3425",
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  "timestamp": "20:39:33:807 20-12-2026",
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  "source": "Test Program",
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  "messageType": "parameter",
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  "message": {
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    "operator": "BUTTON_COLOUR_CHANGE",
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    "data": "BUT_ST,Violet"    
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    }
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>}
+</code></pre></div><p></p>
 <p>The equivalent of this using the named pipe and DOFLinxMsg would be "DOFLinxMsg BUTTON_COLOUR_CHANGE=BUT_ST,Violet"</p>
 <p>To enquire if DOFLinx has a table configuration for FX, FX3 or LINX (Pinball FX Midnight and Infected Mushroom Pinball) based emulators, or a game configuration for Mame you would use the gamefileexists message type as per below ......</p>
-<p>{
-  "messageId": "A-3677",
-  "timestamp": "20:40:00:663 20-12-2026",
-  "source": "Test Program",
-  "messageType": "request",
-  "message": {
-    "type": "gamefileexists",
-    "gameType": "Mame",
-    "rom": "galaga"
-    }
-}</p>
-<p>{
-  "messageId": "001974404769",
-  "timestamp": "20:40:04:769 20-12-2026",
-  "source": "DOFLinx",
-  "messageType": "gamefileexists",
-  "message": {
-    "replyTo": "A-3677",
-    "exists": true,
-    "defaultExists": true
-    }
-}</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>{
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  "messageId": "A-3677",
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>  "timestamp": "20:40:00:663 20-12-2026",
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>  "source": "Test Program",
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  "messageType": "request",
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>  "message": {
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    "type": "gamefileexists",
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    "gameType": "Mame",
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    "rom": "galaga"
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    }
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>}
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>{
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  "messageId": "001974404769",
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  "timestamp": "20:40:04:769 20-12-2026",
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  "source": "DOFLinx",
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>  "messageType": "gamefileexists",
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>  "message": {
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    "replyTo": "A-3677",
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    "exists": true,
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    "defaultExists": true
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    }
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>}
+</code></pre></div>
 
 
 
