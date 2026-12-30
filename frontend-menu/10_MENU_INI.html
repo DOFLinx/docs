@@ -1878,6 +1878,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../Misc/08_Communicating.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Communicating with DOFLinx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Misc/13_Testing_Your_Setup.html" class="md-nav__link">
         
   
@@ -2064,24 +2092,24 @@
 <p>At startup DOFLinx loads a file called MENU.INI from the base DOFLinx folder.  A default MENU.INI is shipped with DOFLinx.  This file contains the actions that DOFLinx will initiate when sent commands from a front end menu system such as Pinup Popper or LaunchBox.</p>
 <p>It will be normal to customise your MENU.INI file to get the effects you want.  Once customised, make a safe copy of the file so that you do not accidentally copy over the top of it when upgrading DOFLinx at a later point in time.</p>
 <p>The MENU.INI file will look something like this:</p>
-<div class="highlight"><pre><span></span><code>[STARTUP]
-LOAD_SOUND=LFlipper,100,LEFT_REAR,Flipper_L01,Flipper_L02,Flipper_L03,Flipper_L04,Flipper_L05,Flipper_L06,Flipper_L07,Flipper_L08,Flipper_L09,Flipper_L10,Flipper_L11
-LOAD_SOUND=RFlipper,100,RIGHT_REAR,Flipper_R01,Flipper_R02,Flipper_R03,Flipper_R04,Flipper_R05,Flipper_R06,Flipper_R07,Flipper_R08,Flipper_R09,Flipper_R10,Flipper_R11
-LOAD_SOUND=BallColl,100,REAR,Ball_Collide_1,Ball_Collide_2,Ball_Collide_3,Ball_Collide_4,Ball_Collide_5,Ball_Collide_6,Ball_Collide_7
-LOAD_SOUND=DropTarget,100,SIDE,Drop_Target_Down_1,Drop_Target_Down_2,Drop_Target_Down_3,Drop_Target_Down_4,Drop_Target_Down_5,Drop_Target_Down_6
-
-[COMMANDS]
-BLANK|ON|FF_DMD,U,blank
-STARTUP|ON|FF_DMD,U,display/text?text=My%20Arcade%20Cabinet&amp;size=L&amp;font=BTTF&amp;color=FFD700&amp;cleanbg=true&amp;animation=ScrollLeft&amp;loop
-STARTUP|OFF|FF_DMD,U,loopstop
-LAUNCH|ON|FF_DMD,U,display/text?text=Launching&amp;size=XL&amp;font=Matrix&amp;color=00BFFF&amp;cleanbg&amp;duration=4
-MAME|ON|FF_Colour Cyan,RGB_TT,20000|FF_CMD START_DOF2DMD
-MAME|OFF|FF_Colour Black,RGB_TT,1|FF_CMD STOP_DOF2DMD|FF_CMD SCORE_SCREEN_CLOSE
-NEXT|ON|FF_SSF LFlipper|FF_Flasher DV_FLOL,FL_TT,1,100,100,White|FF_Dev DV_ML,-1|FF_DOF E212,-1
-PRIOR|ON|FF_SSF RFlipper|FF_Flasher DV_FLOR,FL_TT,1,100,100,White|FF_Dev DV_MR,-1|FF_DOF E215,-1
-NEXTPAGE|ON|FF_SSF BallColl|FF_Flasher DV_FLIL,FL_TT,1,100,100,Cyan|FF_Flasher DV_FLOL,FL_TT,1,100,100,Cyan|FF_Dev DV_LF,-1|FF_DOF E120,-1
-PRIORPAGE|ON|FF_SSF DropTarget|FF_Flasher DV_FLIR,FL_TT,1,100,100,Cyan|FF_Flasher DV_FLOR,FL_TT,1,100,100,Cyan|FF_Dev DV_LF,-1|FF_DOF E121,-1
-MOVE|ON|FF_SSF LFlipper|FF_Flasher DV_FLOL,FL_TT,1,100,100,Cyan|FF_DOF E212,-1|FF_Flasher DV_FLOR,FL_TT,1,100,100,Cyan|FF_DOF E212,-1|FF_DOF E215,-1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[STARTUP]
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>LOAD_SOUND=LFlipper,100,LEFT_REAR,Flipper_L01,Flipper_L02,Flipper_L03,Flipper_L04,Flipper_L05,Flipper_L06,Flipper_L07,Flipper_L08,Flipper_L09,Flipper_L10,Flipper_L11
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>LOAD_SOUND=RFlipper,100,RIGHT_REAR,Flipper_R01,Flipper_R02,Flipper_R03,Flipper_R04,Flipper_R05,Flipper_R06,Flipper_R07,Flipper_R08,Flipper_R09,Flipper_R10,Flipper_R11
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>LOAD_SOUND=BallColl,100,REAR,Ball_Collide_1,Ball_Collide_2,Ball_Collide_3,Ball_Collide_4,Ball_Collide_5,Ball_Collide_6,Ball_Collide_7
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>LOAD_SOUND=DropTarget,100,SIDE,Drop_Target_Down_1,Drop_Target_Down_2,Drop_Target_Down_3,Drop_Target_Down_4,Drop_Target_Down_5,Drop_Target_Down_6
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>[COMMANDS]
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>BLANK|ON|FF_DMD,U,blank
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>STARTUP|ON|FF_DMD,U,display/text?text=My%20Arcade%20Cabinet&amp;size=L&amp;font=BTTF&amp;color=FFD700&amp;cleanbg=true&amp;animation=ScrollLeft&amp;loop
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>STARTUP|OFF|FF_DMD,U,loopstop
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>LAUNCH|ON|FF_DMD,U,display/text?text=Launching&amp;size=XL&amp;font=Matrix&amp;color=00BFFF&amp;cleanbg&amp;duration=4
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>MAME|ON|FF_Colour Cyan,RGB_TT,20000|FF_CMD START_DOF2DMD
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>MAME|OFF|FF_Colour Black,RGB_TT,1|FF_CMD STOP_DOF2DMD|FF_CMD SCORE_SCREEN_CLOSE
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>NEXT|ON|FF_SSF LFlipper|FF_Flasher DV_FLOL,FL_TT,1,100,100,White|FF_Dev DV_ML,-1|FF_DOF E212,-1
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>PRIOR|ON|FF_SSF RFlipper|FF_Flasher DV_FLOR,FL_TT,1,100,100,White|FF_Dev DV_MR,-1|FF_DOF E215,-1
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>NEXTPAGE|ON|FF_SSF BallColl|FF_Flasher DV_FLIL,FL_TT,1,100,100,Cyan|FF_Flasher DV_FLOL,FL_TT,1,100,100,Cyan|FF_Dev DV_LF,-1|FF_DOF E120,-1
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>PRIORPAGE|ON|FF_SSF DropTarget|FF_Flasher DV_FLIR,FL_TT,1,100,100,Cyan|FF_Flasher DV_FLOR,FL_TT,1,100,100,Cyan|FF_Dev DV_LF,-1|FF_DOF E121,-1
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>MOVE|ON|FF_SSF LFlipper|FF_Flasher DV_FLOL,FL_TT,1,100,100,Cyan|FF_DOF E212,-1|FF_Flasher DV_FLOR,FL_TT,1,100,100,Cyan|FF_DOF E212,-1|FF_DOF E215,-1
 </code></pre></div>
 <p>The file takes the same form as the *.FX3, *.FX and *.MAME files, but will not execute anything in the [STARTUP] section other than loading commands.  This is due to the fact that the file is loaded by DOFLinx at start up and executing anything then for a front end menu wouldn't make sense.</p>
 <p>The [STARTUP] section above contains the loading of surround sound force feedback (SSF) sounds that are using by a command in the [COMMAND] section.</p>

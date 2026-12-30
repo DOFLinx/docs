@@ -2025,6 +2025,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../Misc/08_Communicating.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Communicating with DOFLinx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Misc/13_Testing_Your_Setup.html" class="md-nav__link">
         
   
@@ -2401,9 +2429,9 @@
 <p>With a Linux installation you may also optionally be using FBNeo.  This will work for many games, but does not support all games.</p>
 <p>You will of course need your ROMs loaded in the ROM folder and any other MAME related material that you plan to use, ie cheats, marquees, etc.&nbsp; Everything other than the inter-process communication is standard MAME.</p>
 <p>if you are using a version &lt;0.290 you will need to turn on the "output" option.  To do this you need to modify your MAME.INI file to enable the TCP communication with MAME.&nbsp; The section to modify is in the “OSD OUPUT OPTIONS”.&nbsp; Set the “output” to “network”.&nbsp; This is critical, nothing will work without this.</p>
-<div class="highlight"><pre><span></span><code># OSD OUTPUT OPTIONS  
-#  
-output&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; network
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a># OSD OUTPUT OPTIONS  
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>#  
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>output&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; network
 </code></pre></div>
 <h2 id="dof">DOF<a class="headerlink" href="#dof" title="Permanent link">¶</a></h2>
 <p>If you are on Windows and you have a combined pinball / MAME cabinet, or like me, you have addressable LEDs in your arcade cabinet, then you need DOF installed as well.&nbsp; If you just have an output device like a Dude’s Cab, LEDWiz, PinControl, etc then you do not need to install DOF.</p>
@@ -2432,91 +2460,91 @@ PATH_HI2TXT=C:\Hi2Txt\</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/MAME_14.png" data-desc-position="bottom"><img alt="" src="../img/media/MAME_14.png"></a></p>
 <p>You now need to setup your DOFLinx.INI configuration file.&nbsp; This contains all of the settings that make your arcade cabinet unique.&nbsp; Details of all of the possible parameters can be found in the full DOFLinx guide.&nbsp; Below is a copy of my current Arcade Universe DOFLinx.INI file.&nbsp; The material in blue is the contents of the DOFLinx.INI file.&nbsp; Added in red are additional comments for this guide.</p>
 <p>Header and DEBUG section</p>
-<div class="highlight"><pre><span></span><code>####
-# The config file for DOFLinx on DDH69's Arcade Cabinet
-####
-# 0 = OFF (normal operation), 1 = ON - When ON a window will appear and a log file will be created in the EXE directory.
-DEBUG=0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>####
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a># The config file for DOFLinx on DDH69's Arcade Cabinet
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>####
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a># 0 = OFF (normal operation), 1 = ON - When ON a window will appear and a log file will be created in the EXE directory.
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>DEBUG=0
 </code></pre></div>
 <p>Pointers to DOF files and path to MAME files</p>
-<div class="highlight"><pre><span></span><code># location of your standard DOF output configuration file
-COLOUR_FILE=c:\DOFLinx\config\directoutputconfig.ini
-DIRECTOUTPUTGLOBAL=C:\DirectOutput\config\GlobalConfig.xml
-PATH_MAME=C:\DOFLinx\MAME\
-CLOSE_ROMS=0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a># location of your standard DOF output configuration file
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>COLOUR_FILE=c:\DOFLinx\config\directoutputconfig.ini
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>DIRECTOUTPUTGLOBAL=C:\DirectOutput\config\GlobalConfig.xml
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>PATH_MAME=C:\DOFLinx\MAME\
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>CLOSE_ROMS=0
 </code></pre></div>
 <p>The activating process name and specifying that this is a MAME process</p>
-<div class="highlight"><pre><span></span><code># When to activate, and more specifically what is the MAME process to kick things off
-PROCESSES=Mame
-MAME_PROCESS=Mame
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a># When to activate, and more specifically what is the MAME process to kick things off
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>PROCESSES=Mame
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>MAME_PROCESS=Mame
 </code></pre></div>
 <p>Required if you are doing some development of MAME files of generally inquisitive, can be removed</p>
-<div class="highlight"><pre><span></span><code># Because I want the get triggers from each game as I play it, set this path to something
-MAME_TRIGGER_OUTPUT_PATH=C:\MAMETriggers\
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a># Because I want the get triggers from each game as I play it, set this path to something
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>MAME_TRIGGER_OUTPUT_PATH=C:\MAMETriggers\
 </code></pre></div>
 <p>MAME specific adjustment parameters</p>
-<div class="highlight"><pre><span></span><code># Shorten the default period between score checks because my computer is reasonably fast and its not impacting MAME game play
-MAME_SCORE_CHECK_PERIOD=100
-# Shorten these two defaults as I want effects driven by pressing the "fire" button to happen quickly, hence shorten the protective delays
-TRIGGER_DEBOUNCE_TIME=10
-DELAY_BETWEEN_KEY_PRESS=100
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a># Shorten the default period between score checks because my computer is reasonably fast and its not impacting MAME game play
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>MAME_SCORE_CHECK_PERIOD=100
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a># Shorten these two defaults as I want effects driven by pressing the "fire" button to happen quickly, hence shorten the protective delays
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>TRIGGER_DEBOUNCE_TIME=10
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>DELAY_BETWEEN_KEY_PRESS=100
 </code></pre></div>
 <p>The details for setting up RGB cabinet lighting</p>
-<div class="highlight"><pre><span></span><code># What output(s) are used for RGB devices.&nbsp; Just enter the Red output number.&nbsp; Multiples can be entered separated by a comma
-RGB_OUTPUT=1062,1065
-# Rainbow - cycle through the colours, Random - pick a random next colour, A colour name as it appears in the DirectOutputConfig.ini file
-RGB_STYLE=RANDOM
-# What changes the colour?&nbsp; Time - set time period, Flipper = flipper press after the RGB_TRIGGER minimum time (to stop rapid colour changes)
-RGB_TRIGGER=TIME
-# Dependent on trigger selection the period between changes or the minimum time for change between flipper flips
-RGB_MIN_TIME=3000
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a># What output(s) are used for RGB devices.&nbsp; Just enter the Red output number.&nbsp; Multiples can be entered separated by a comma
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>RGB_OUTPUT=1062,1065
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a># Rainbow - cycle through the colours, Random - pick a random next colour, A colour name as it appears in the DirectOutputConfig.ini file
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>RGB_STYLE=RANDOM
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a># What changes the colour?&nbsp; Time - set time period, Flipper = flipper press after the RGB_TRIGGER minimum time (to stop rapid colour changes)
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>RGB_TRIGGER=TIME
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a># Dependent on trigger selection the period between changes or the minimum time for change between flipper flips
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>RGB_MIN_TIME=3000
 </code></pre></div>
 <p>The setting up of the toys section</p>
-<div class="highlight"><pre><span></span><code># And yes, I do have 3 solenoids and a knocker in my arcade cabinet
-LINK_ML=1038,50,500,255
-LINK_MC=1039,50,500,255
-LINK_MR=1040,50,500,255
-LINK_KN=1041,90,500,255
-#Setup my 5 flashers
-LINK_FLOL=1023
-LINK_FLIL=1026
-LINK_FLCN=1029
-LINK_FLIR=1032
-LINK_FLOR=1035
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a># And yes, I do have 3 solenoids and a knocker in my arcade cabinet
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>LINK_ML=1038,50,500,255
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>LINK_MC=1039,50,500,255
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>LINK_MR=1040,50,500,255
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>LINK_KN=1041,90,500,255
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>#Setup my 5 flashers
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>LINK_FLOL=1023
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>LINK_FLIL=1026
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>LINK_FLCN=1029
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>LINK_FLIR=1032
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>LINK_FLOR=1035
 </code></pre></div>
 <p>Configuration of the various cabinet buttons</p>
-<div class="highlight"><pre><span></span><code>#Configure all the buttons
-LINK_BUT_CN=1016,MONO,36,0000,MONO,35&nbsp;&nbsp; Note #1 this line
-LINK_BUT_ST=1044,Lime,35
-LINK_BUT_EX=1047,Amber,1B
-LINK_BUT_RE=1050,Tomato,72
-LINK_BUT_PS=1053,Deep_Pink,50
-LINK_BUT_P1=1056,Cyan,31
-LINK_BUT_P2=1059,Orchid,32
-LINK_BUT_B1=1006,MONO,A2
-LINK_BUT_B2=1006,MONO,12
-LINK_BUT_CH=1019,MONO,75
-# The button(s) to turn on when MAME starts, ie the exit button LED
-# Since I'm using button names it need to happen after the LINK_ for the buttons are defined
-BUTTONS_LIT=BUT_ST
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>#Configure all the buttons
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>LINK_BUT_CN=1016,MONO,36,0000,MONO,35&nbsp;&nbsp; Note #1 this line
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>LINK_BUT_ST=1044,Lime,35
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>LINK_BUT_EX=1047,Amber,1B
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>LINK_BUT_RE=1050,Tomato,72
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>LINK_BUT_PS=1053,Deep_Pink,50
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>LINK_BUT_P1=1056,Cyan,31
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>LINK_BUT_P2=1059,Orchid,32
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>LINK_BUT_B1=1006,MONO,A2
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>LINK_BUT_B2=1006,MONO,12
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>LINK_BUT_CH=1019,MONO,75
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a># The button(s) to turn on when MAME starts, ie the exit button LED
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a># Since I'm using button names it need to happen after the LINK_ for the buttons are defined
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>BUTTONS_LIT=BUT_ST
 </code></pre></div>
 <p>This gives the effect of lighting the button when its pressed</p>
-<div class="highlight"><pre><span></span><code># Let's make the volume up and down buttons light up when pressed
-KEY_TO_OUTPUT_TIMER=AE,122,500,AF,121,500
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a># Let's make the volume up and down buttons light up when pressed
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>KEY_TO_OUTPUT_TIMER=AE,122,500,AF,121,500
 </code></pre></div>
 <p>Not required by many, this section sets up a pop up DOFLinx menu that enables the turning on/off of various things during running operation.&nbsp; For some of these you will need supporting electronics and cabling.&nbsp; It enables me to turn on / off my RGB cabinet lighting, addressable LEDs and flashers.</p>
-<div class="highlight"><pre><span></span><code>####
-# Activated the settings menu by Left Joystick and 2P button
-# Use this settings menu to turn on / off my various lighting effects
-SETTING_ACTIVATE=25,32
-SETTING_UP=26
-SETTING_DOWN=28
-SETTING_CHANGE=35
-SETTING_EXIT=1B
-SETTING_MESSAGE=Joystick = Up/Down, Start = Change, Exit = Exit
-SETTING=RGB,107,Rear RGB Lighting Enabled,Off,Y,108,100
-SETTING=Flashers,109,Flashers Enabled,On,Y,110,100
-SETTING=Addressable,113,Addressable LEDs Enabled,Off,Y,114,100
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>####
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a># Activated the settings menu by Left Joystick and 2P button
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a># Use this settings menu to turn on / off my various lighting effects
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>SETTING_ACTIVATE=25,32
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>SETTING_UP=26
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>SETTING_DOWN=28
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>SETTING_CHANGE=35
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>SETTING_EXIT=1B
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>SETTING_MESSAGE=Joystick = Up/Down, Start = Change, Exit = Exit
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>SETTING=RGB,107,Rear RGB Lighting Enabled,Off,Y,108,100
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>SETTING=Flashers,109,Flashers Enabled,On,Y,110,100
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>SETTING=Addressable,113,Addressable LEDs Enabled,Off,Y,114,100
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -2537,13 +2565,13 @@ SETTING=Addressable,113,Addressable LEDs Enabled,Off,Y,114,100
 <p>Below are my startup and shutdown scripts used around the Daphne emulator.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/MAME_20.png" data-desc-position="bottom"><img alt="" src="../img/media/MAME_20.png"></a></p>
 <p>StartDaphne.Bat</p>
-<div class="highlight"><pre><span></span><code>@echo off
-C:\DOFLinx\DOFLinxMsg.exe BUTTON_COLOUR_CHANGE=BUT_ST,Lime,BUT_EX,Black,BUT_RE,Black,BUT_PS,Black,BUT_P1,Black,BUT_P2,Black#LIGHT_BUTTONS_NOW
-C:\DOFLinx\DOFLinxMsg.exe FF_ROM=doflinx#FF_DOF=E78,7000#FF_DOF=E123,7000#BUTTON_COLOUR_CHANGE=BUT_ST,Deep_pink,BUT_EX,Forest_Green,BUT_RE,Dark_orange,BUT_PS,Dark_violet,BUT_P1,Dark_turquoise,BUT_P2,Salmon#BUTTONS_LIT=BUT_ST,BUT_EX,BUT_RE,BUT_PS,BUT_P1,BUT_P2#LIGHT_BUTTONS_NOW
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>@echo off
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>C:\DOFLinx\DOFLinxMsg.exe BUTTON_COLOUR_CHANGE=BUT_ST,Lime,BUT_EX,Black,BUT_RE,Black,BUT_PS,Black,BUT_P1,Black,BUT_P2,Black#LIGHT_BUTTONS_NOW
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>C:\DOFLinx\DOFLinxMsg.exe FF_ROM=doflinx#FF_DOF=E78,7000#FF_DOF=E123,7000#BUTTON_COLOUR_CHANGE=BUT_ST,Deep_pink,BUT_EX,Forest_Green,BUT_RE,Dark_orange,BUT_PS,Dark_violet,BUT_P1,Dark_turquoise,BUT_P2,Salmon#BUTTONS_LIT=BUT_ST,BUT_EX,BUT_RE,BUT_PS,BUT_P1,BUT_P2#LIGHT_BUTTONS_NOW
 </code></pre></div>
 <p>StopDaphne.Bat</p>
-<div class="highlight"><pre><span></span><code>@echo off
-C:\DOFLinx\DOFLinxMsg.exe "BUTTON_COLOUR_CHANGE=BUT_ST,Lime,BUT_EX,Amber,BUT_RE,Tomato,BUT_PS,Deep_Pink,BUT_P1,Cyan,BUT_P2,Orchid#BUTTONS_LIT=BUT_ST#LIGHT_BUTTONS_NOW"
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>@echo off
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>C:\DOFLinx\DOFLinxMsg.exe "BUTTON_COLOUR_CHANGE=BUT_ST,Lime,BUT_EX,Amber,BUT_RE,Tomato,BUT_PS,Deep_Pink,BUT_P1,Cyan,BUT_P2,Orchid#BUTTONS_LIT=BUT_ST#LIGHT_BUTTONS_NOW"
 </code></pre></div>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/MAME_21.png" data-desc-position="bottom"><img alt="" src="../img/media/MAME_21.png"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/MAME_22.png" data-desc-position="bottom"><img alt="" src="../img/media/MAME_22.png"></a></p>

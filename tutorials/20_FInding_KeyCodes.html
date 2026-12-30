@@ -1878,6 +1878,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../Misc/08_Communicating.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Communicating with DOFLinx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Misc/13_Testing_Your_Setup.html" class="md-nav__link">
         
   
@@ -2069,13 +2097,13 @@ DOFLinx monitors these codes to determine certain input controls that act as tri
 </div>
 <p>Keyboard key codes are different between Linux and Windows.  A list of Windows virtual key codes can be <a href="https://learn.microsoft.com/en-gb/windows/win32/inputdev/virtual-key-codes">found here.</a>  A list of Linux key codes can be <a href="https://doflinx.github.io/docs/linux/15_LinuxKeyCodes.html">found here.</a></p>
 <p>Your key codes are the last element on the parameter lines LINK_BUT_xx= in your DOFLinx configuration file, DOFLinx.INI .   They will look something like this;</p>
-<div class="highlight"><pre><span></span><code>LINK_BUT_CN=1001,Orange,6
-LINK_BUT_EX=1004,Amber,1
-LINK_BUT_RE=1007,Orange_Red,61
-LINK_BUT_P1=1010,Cyan,2
-LINK_BUT_P2=1013,Orchid,3
-LINK_BUT_B1=1016,Green,29
-LINK_BUT_B2=1019,Red,56
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>LINK_BUT_CN=1001,Orange,6
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>LINK_BUT_EX=1004,Amber,1
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>LINK_BUT_RE=1007,Orange_Red,61
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>LINK_BUT_P1=1010,Cyan,2
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>LINK_BUT_P2=1013,Orchid,3
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>LINK_BUT_B1=1016,Green,29
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>LINK_BUT_B2=1019,Red,56
 </code></pre></div>
 <p>The definition of the LINK_BUT_xx= parameter can be found in the <a href="https://doflinx.github.io/docs/parameters/11_The_Parameters.html#link_but_xxdooocccckkdooocccckk">guide here.</a></p>
 <p>For DOFLinx the key code can be a keyboard code, as seen in the linked tables above, or it can be a joystick or Xbox (In Linux this will show as a joystick) code.  The format of codes can be <a href="https://doflinx.github.io/docs/parameters/11_The_Parameters.html#key-numbers">found here.</a></p>
@@ -2099,12 +2127,12 @@ LINK_BUT_B2=1019,Red,56
 <p>Console B Sample</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/media/LinuxFindKeyCodes_1.png" data-desc-position="bottom"><img alt="" src="../img/media/LinuxFindKeyCodes_1.png"></a></p>
 <p>From the above test, in order the codes would be:</p>
-<div class="highlight"><pre><span></span><code>J0100
-J0103
-6
-2
-3
-J0101
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>J0100
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>J0103
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>6
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>3
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>J0101
 </code></pre></div>
 
 
