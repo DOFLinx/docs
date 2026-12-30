@@ -2090,7 +2090,7 @@
 
 <h1 id="communicating-with-doflinx">Communicating with DOFLinx<a class="headerlink" href="#communicating-with-doflinx" title="Permanent link">¶</a></h1>
 <p>Once DOFLinx is running with its initial parameters from the DOFLinx.INI configuration file you may wish to communicate with DOFLinx to adjust how it is running or get information about the running state.</p>
-<p>The real-time parameter and commands can be sent to DOFLinx at any time.  They are [detailed here] (https://doflinx.github.io/docs/parameters/12_Real_Time_Parameters_and_Commands.html) .  Most of the parameters can also be sent at any time, they are <a href="https://doflinx.github.io/docs/parameters/11_The_Parameters.html">detailed here</a> .  Parameters that establish fundamental DOFLinx items such as all of the LINK_ and LINK_BUT_ items, or enabling / disabling functions have no effect once DOFLinx is running.</p>
+<p>The real-time parameter and commands can be sent to DOFLinx at any time.  They are <a href="https://doflinx.github.io/docs/parameters/12_Real_Time_Parameters_and_Commands.html">detailed here</a> .  Most of the parameters can also be sent at any time, they are <a href="https://doflinx.github.io/docs/parameters/11_The_Parameters.html">detailed here</a> .  Parameters that establish fundamental DOFLinx items such as all of the LINK_ and LINK_BUT_ items, or enabling / disabling functions have no effect once DOFLinx is running.</p>
 <p>There are two ways to communicate with DOFLinx when it is running.  They are via a named pipe 'DOFLINX' and / or via a TCP socket.  The default TCP port is 8068.  The named pipe 'DOFLINX' is always present when DOFLinx is running.  The TCP port is only established if turned on by having MESSGE_TCP_ENABLED=1 in the DOFLinx.INI file.  The default mesasging TCP port is 8068 but can be changed by optionally including MESSAGE_TCP_PORT=xxxx in the DOFLinx.INI file where xxxx is any valid TCP port.</p>
 <p>You can send to the named DOFLINX pipe via any method that supports it, ie a DOS (Windows) / Linux bash script, VBS script (Windows only), a custom program, or you can use the supplied program DOFLinxMsg.  So to turn on the buttons set to light you simply send DOFLinx the command LIGHT_BUTTONS_NOW.  With DOFLinxMsg you would use "DOFLinxMsg LIGHT_BUTTONS_NOW".  To then turn off all outputs you would "DOFLinxMsg OUTPUTS_OFF".  FOr a changed parameter, perhaps to add the Start button to light when sent the previous LIGHT_BUTTONS_NOW command you would send the parameter BUTTONS_LIT_ADDED=BUT_ST.  Using DOFLinxMsg that would be "DOFLinxMsg BUTTONS_LIT_ADDED=BUT_ST"</p>
 <p>Communicating with DOFLinx via a TCP socket allows both the afore mentioned commands and parameters as with the DOFLINX named pipe, as well as some bi-directional communication, all using JSon formatted messages.</p>
@@ -2115,15 +2115,16 @@
 }</p>
 <p>An example of the information message is:</p>
 <p>Sent to DOFLinx ......
-{
-  "messageId": "A-9689",
-  "timestamp": "20:38:37:809 20-12-2026",
-  "source": "Test Program",
-  "messageType": "request",
-  "message": {
-    "type": "information"
-    }
-}</p>
+</p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>{
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  "messageId": "A-9689",
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  "timestamp": "20:38:37:809 20-12-2026",
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  "source": "Test Program",
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  "messageType": "request",
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  "message": {
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    "type": "information"
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    }
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>}
+</code></pre></div><p></p>
 <p>Received from DOFLinx ......
 {
   "messageId": "001974323374",
