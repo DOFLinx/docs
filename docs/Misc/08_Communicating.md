@@ -2,7 +2,7 @@
 
 Once DOFLinx is running with its initial parameters from the DOFLinx.INI configuration file you may wish to communicate with DOFLinx to adjust how it is running or get information about the running state.
 
-The real-time parameter and commands can be sent to DOFLinx at any time.  They are detailed here https://doflinx.github.io/docs/parameters/12_Real_Time_Parameters_and_Commands.html .  Most of the parameters can also be sent at any time, they are detailed here https://doflinx.github.io/docs/parameters/11_The_Parameters.html .  Parameters that establish fundamental DOFLinx items such as all of the LINK_ and LINK_BUT_ items, or enabling / disabling functions have no effect once DOFLinx is running.
+The real-time parameter and commands can be sent to DOFLinx at any time.  They are [detailed here] (https://doflinx.github.io/docs/parameters/12_Real_Time_Parameters_and_Commands.html) .  Most of the parameters can also be sent at any time, they are [detailed here](https://doflinx.github.io/docs/parameters/11_The_Parameters.html) .  Parameters that establish fundamental DOFLinx items such as all of the LINK_ and LINK_BUT_ items, or enabling / disabling functions have no effect once DOFLinx is running.
 
 There are two ways to communicate with DOFLinx when it is running.  They are via a named pipe 'DOFLINX' and / or via a TCP socket.  The default TCP port is 8068.  The named pipe 'DOFLINX' is always present when DOFLinx is running.  The TCP port is only established if turned on by having MESSGE_TCP_ENABLED=1 in the DOFLinx.INI file.  The default mesasging TCP port is 8068 but can be changed by optionally including MESSAGE_TCP_PORT=xxxx in the DOFLinx.INI file where xxxx is any valid TCP port.
 
@@ -12,17 +12,22 @@ Communicating with DOFLinx via a TCP socket allows both the afore mentioned comm
 
 The JSon message format is based on a header / wrapper and the message itself.
 
-messageId		- A string based ID assigned by the sender that will be returned in any reply sent.
+messageId		- A string based ID assigned by the sender that will be returned in any reply sent
+
 timestamp		- Date time, now, in local time
+
 source			- A string containing the source of the message.  Messages from DOFLinx contain "DOFLinx"
+
 messageType		- A string that is one of the valid message types
+
 message			- Based on the message type the message itself.
 
+
 Valid messageTypes to send to DOFLinx are:
-- information
-- command
-- parameter
-- gamefileexists
+  - information
+  - command
+  - parameter
+  - gamefileexists
 
 If an invalid message is sent to DOFLinx the response will be a message of messageType "invalidmessage".
 
