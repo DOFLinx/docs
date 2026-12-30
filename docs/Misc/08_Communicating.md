@@ -12,25 +12,20 @@ Communicating with DOFLinx via a TCP socket allows both the afore mentioned comm
 
 The JSon message format is based on a header / wrapper and the message itself.
 
-messageId		- A string based ID assigned by the sender that will be returned in any reply sent
-
-timestamp		- Date time, now, in local time
-
-source			- A string containing the source of the message.  Messages from DOFLinx contain "DOFLinx"
-
-messageType		- A string that is one of the valid message types
-
-message			- Based on the message type the message itself.
-
+messageId		- A string based ID assigned by the sender that will be returned in any reply sent  
+timestamp		- Date time, now, in local time  
+source			- A string containing the source of the message.  Messages from DOFLinx contain "DOFLinx"  
+messageType		- A string that is one of the valid message types  
+message			- Based on the message type the message itself  
 
 Valid messageTypes to send to DOFLinx are:
-  - information
-  - command
-  - parameter
-  - gamefileexists
+  - information  
+  - command  
+  - parameter  
+  - gamefileexists  
 
 If an invalid message is sent to DOFLinx the response will be a message of messageType "invalidmessage".
-
+~~~
 {
   "messageId": "001976774997",
   "timestamp": "21:19:34:996 20-12-2026",
@@ -38,7 +33,7 @@ If an invalid message is sent to DOFLinx the response will be a message of messa
   "messageType": "invalidmessage",
   "message": {}
 }
-
+~~~
 An example of the information message is:
 
 Sent to DOFLinx ......
@@ -55,6 +50,7 @@ Sent to DOFLinx ......
 ~~~
 
 Received from DOFLinx ......
+~~~
 {
   "messageId": "001974323374",
   "timestamp": "20:38:43:374 20-12-2026",
@@ -69,9 +65,10 @@ Received from DOFLinx ......
     "mameVersion": "0.290"
     }
 }
+~~~
 
 Commands and parameter messages do not receive a reply, they are simply processed.  An example of a command is .....
-
+~~~
 {
   "messageId": "A-9020",
   "timestamp": "20:39:17:217 20-12-2026",
@@ -81,11 +78,12 @@ Commands and parameter messages do not receive a reply, they are simply processe
     "operator": "SHOW_VARIABLES"
     }
 }
+~~~
 
 The equivalent of this using the named pipe and DOFLinxMsg would be "DOFLinxMsg SHOW_VARIABLES"
 
 A parameter looks like this ......
-
+~~~
 {
   "messageId": "A-3425",
   "timestamp": "20:39:33:807 20-12-2026",
@@ -96,11 +94,13 @@ A parameter looks like this ......
     "data": "BUT_ST,Violet"    
     }
 }
+~~~
 
 The equivalent of this using the named pipe and DOFLinxMsg would be "DOFLinxMsg BUTTON_COLOUR_CHANGE=BUT_ST,Violet"
 
 To enquire if DOFLinx has a table configuration for FX, FX3 or LINX (Pinball FX Midnight and Infected Mushroom Pinball) based emulators, or a game configuration for Mame you would use the gamefileexists message type as per below ......
 
+~~~
 {
   "messageId": "A-3677",
   "timestamp": "20:40:00:663 20-12-2026",
@@ -112,7 +112,9 @@ To enquire if DOFLinx has a table configuration for FX, FX3 or LINX (Pinball FX 
     "rom": "galaga"
     }
 }
+~~~
 
+~~~
 {
   "messageId": "001974404769",
   "timestamp": "20:40:04:769 20-12-2026",
@@ -124,9 +126,7 @@ To enquire if DOFLinx has a table configuration for FX, FX3 or LINX (Pinball FX 
     "defaultExists": true
 	}
 }
-
-
-
+~~~
 
 
 
