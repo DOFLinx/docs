@@ -2095,11 +2095,12 @@
 <p>You can send to the named DOFLINX pipe via any method that supports it, ie a DOS (Windows) / Linux bash script, VBS script (Windows only), a custom program, or you can use the supplied program DOFLinxMsg.  So to turn on the buttons set to light you simply send DOFLinx the command LIGHT_BUTTONS_NOW.  With DOFLinxMsg you would use "DOFLinxMsg LIGHT_BUTTONS_NOW".  To then turn off all outputs you would "DOFLinxMsg OUTPUTS_OFF".  FOr a changed parameter, perhaps to add the Start button to light when sent the previous LIGHT_BUTTONS_NOW command you would send the parameter BUTTONS_LIT_ADDED=BUT_ST.  Using DOFLinxMsg that would be "DOFLinxMsg BUTTONS_LIT_ADDED=BUT_ST"</p>
 <p>Communicating with DOFLinx via a TCP socket allows both the afore mentioned commands and parameters as with the DOFLINX named pipe, as well as some bi-directional communication, all using JSon formatted messages.</p>
 <p>The JSon message format is based on a header / wrapper and the message itself.</p>
-<p>messageId       - A string based ID assigned by the sender that will be returned in any reply sent<br>
-timestamp       - Date time, now, in local time<br>
-source          - A string containing the source of the message.  Messages from DOFLinx contain "DOFLinx"<br>
-messageType     - A string that is one of the valid message types<br>
-message         - Based on the message type the message itself  </p>
+<p>|---|---|
+| messageId | A string based ID assigned by the sender that will be returned in any reply sent |
+| timestamp | Date time, now, in local time |
+| source | A string containing the source of the message.  Messages from DOFLinx contain "DOFLinx" |
+| messageType | A string that is one of the valid message types |
+| message | Based on the message type the message itself |</p>
 <p>Valid messageTypes to send to DOFLinx are:
   - information<br>
   - command<br>
