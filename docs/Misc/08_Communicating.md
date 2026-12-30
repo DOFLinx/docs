@@ -20,11 +20,11 @@ The JSon message format is based on a header / wrapper and the message itself.
 | messageType | A string that is one of the valid message types |
 | message |	Based on the message type the message itself |
 
-Valid messageTypes to send to DOFLinx are:
-  - information  
-  - command  
-  - parameter  
-  - gamefileexists  
+Valid messageTypes to send to DOFLinx are:  
+* information  
+* command  
+* parameter  
+* gamefileexists  
 
 If an invalid message is sent to DOFLinx the response will be a message of messageType "invalidmessage".
 ~~~
