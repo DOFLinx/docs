@@ -2090,21 +2090,21 @@
 
 <h1 id="communicating-with-doflinx">Communicating with DOFLinx<a class="headerlink" href="#communicating-with-doflinx" title="Permanent link">¶</a></h1>
 <p>Once DOFLinx is running with its initial parameters from the DOFLinx.INI configuration file you may wish to communicate with DOFLinx to adjust how it is running or get information about the running state.</p>
-<p>The real-time parameter and commands can be sent to DOFLinx at any time.  They are detailed here https://doflinx.github.io/docs/parameters/12_Real_Time_Parameters_and_Commands.html .  Most of the parameters can also be sent at any time, they are detailed here https://doflinx.github.io/docs/parameters/11_The_Parameters.html .  Parameters that establish fundamental DOFLinx items such as all of the LINK_ and LINK_BUT_ items, or enabling / disabling functions have no effect once DOFLinx is running.</p>
+<p>The real-time parameter and commands can be sent to DOFLinx at any time.  They are [detailed here] (https://doflinx.github.io/docs/parameters/12_Real_Time_Parameters_and_Commands.html) .  Most of the parameters can also be sent at any time, they are <a href="https://doflinx.github.io/docs/parameters/11_The_Parameters.html">detailed here</a> .  Parameters that establish fundamental DOFLinx items such as all of the LINK_ and LINK_BUT_ items, or enabling / disabling functions have no effect once DOFLinx is running.</p>
 <p>There are two ways to communicate with DOFLinx when it is running.  They are via a named pipe 'DOFLINX' and / or via a TCP socket.  The default TCP port is 8068.  The named pipe 'DOFLINX' is always present when DOFLinx is running.  The TCP port is only established if turned on by having MESSGE_TCP_ENABLED=1 in the DOFLinx.INI file.  The default mesasging TCP port is 8068 but can be changed by optionally including MESSAGE_TCP_PORT=xxxx in the DOFLinx.INI file where xxxx is any valid TCP port.</p>
 <p>You can send to the named DOFLINX pipe via any method that supports it, ie a DOS (Windows) / Linux bash script, VBS script (Windows only), a custom program, or you can use the supplied program DOFLinxMsg.  So to turn on the buttons set to light you simply send DOFLinx the command LIGHT_BUTTONS_NOW.  With DOFLinxMsg you would use "DOFLinxMsg LIGHT_BUTTONS_NOW".  To then turn off all outputs you would "DOFLinxMsg OUTPUTS_OFF".  FOr a changed parameter, perhaps to add the Start button to light when sent the previous LIGHT_BUTTONS_NOW command you would send the parameter BUTTONS_LIT_ADDED=BUT_ST.  Using DOFLinxMsg that would be "DOFLinxMsg BUTTONS_LIT_ADDED=BUT_ST"</p>
 <p>Communicating with DOFLinx via a TCP socket allows both the afore mentioned commands and parameters as with the DOFLINX named pipe, as well as some bi-directional communication, all using JSon formatted messages.</p>
 <p>The JSon message format is based on a header / wrapper and the message itself.</p>
-<p>messageId       - A string based ID assigned by the sender that will be returned in any reply sent.
-timestamp       - Date time, now, in local time
-source          - A string containing the source of the message.  Messages from DOFLinx contain "DOFLinx"
-messageType     - A string that is one of the valid message types
-message         - Based on the message type the message itself.</p>
+<p>messageId       - A string based ID assigned by the sender that will be returned in any reply sent</p>
+<p>timestamp       - Date time, now, in local time</p>
+<p>source          - A string containing the source of the message.  Messages from DOFLinx contain "DOFLinx"</p>
+<p>messageType     - A string that is one of the valid message types</p>
+<p>message         - Based on the message type the message itself.</p>
 <p>Valid messageTypes to send to DOFLinx are:
-- information
-- command
-- parameter
-- gamefileexists</p>
+  - information
+  - command
+  - parameter
+  - gamefileexists</p>
 <p>If an invalid message is sent to DOFLinx the response will be a message of messageType "invalidmessage".</p>
 <p>{
   "messageId": "001976774997",
