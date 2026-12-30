@@ -12,7 +12,8 @@ Communicating with DOFLinx via a TCP socket allows both the afore mentioned comm
 
 The JSon message format is based on a header / wrapper and the message itself.
 
-|---|---|
+| Name | Description |
+| :--- | :--- |
 | messageId | A string based ID assigned by the sender that will be returned in any reply sent |
 | timestamp	| Date time, now, in local time |
 | source | A string containing the source of the message.  Messages from DOFLinx contain "DOFLinx" |
